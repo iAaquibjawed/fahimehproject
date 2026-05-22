@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pharmacy DSS - Frontend-Backend Integration Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .test-section {
+            margin-bottom: 30px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .test-section h3 {
+            color: #2c3e50;
+            margin-top: 0;
+        }
+        .test-button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .test-button:hover {
+            background: #2980b9;
+        }
+        .result {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 5px;
+            padding: 15px;
+            margin-top: 10px;
+            white-space: pre-wrap;
+            font-family: monospace;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .success {
+            color: #27ae60;
+            font-weight: bold;
+        }
+        .error {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        .loading {
+            color: #f39c12;
+            font-weight: bold;
+        }
+        .input-group {
+            margin: 10px 0;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .input-group input, .input-group select, .input-group textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .input-group textarea {
+            height: 80px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Pharmacy DSS - Frontend-Backend Integration Test</h1>
+        <p>Testing our trained multi-source fusion models through the frontend interface</p>
+
+        <div class="test-section">
+            <h3>🔍 System Health Check</h3>
+            <button class="test-button" onclick="testHealthCheck()">Check System Health</button>
+            <div id="health-result" class="result"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>🧠 Disease Prediction Model</h3>
+            <div class="input-group">
+                <label for="patient-age">Patient Age:</label>
+                <input type="number" id="patient-age" value="55" min="18" max="100">
+            </div>
+            <div class="input-group">
+                <label for="patient-gender">Gender:</label>
+                <select id="patient-gender">
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label for="patient-symptoms">Symptoms (comma-separated):</label>
+                <textarea id="patient-symptoms">High blood pressure, Headaches, Dizziness, Chest pain</textarea>
+            </div>
+            <div class="input-group">
+                <label for="patient-bmi">BMI:</label>
+                <input type="number" id="patient-bmi" value="25.5" min="15" max="50" step="0.1">
+            </div>
+            <div class="input-group">
+                <label for="patient-season">Season:</label>
+                <select id="patient-season">
+                    <option value="Spring">Spring</option>
+                    <option value="Summer">Summer</option>
+                    <option value="Fall">Fall</option>
+                    <option value="Winter" selected>Winter</option>
+                </select>
+            </div>
+            <button class="test-button" onclick="testDiseasePrediction()">Predict Diseases</button>
+            <div id="disease-result" class="result"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>💊 Drug Interaction Check</h3>
+            <div class="input-group">
+                <label for="medication1">Medication 1:</label>
+                <input type="text" id="medication1" value="Warfarin" placeholder="e.g., Warfarin">
+            </div>
+            <div class="input-group">
+                <label for="medication2">Medication 2:</label>
+                <input type="text" id="medication2" value="Aspirin" placeholder="e.g., Aspirin">
+            </div>
+            <div class="input-group">
+                <label for="patient-age-interaction">Patient Age:</label>
+                <input type="number" id="patient-age-interaction" value="65" min="18" max="100">
+            </div>
+            <button class="test-button" onclick="testDrugInteraction()">Check Drug Interaction</button>
+            <div id="interaction-result" class="result"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>📊 Medication Demand Prediction</h3>
+            <div class="input-group">
+                <label for="medication-name">Medication Name:</label>
+                <input type="text" id="medication-name" value="Metformin" placeholder="e.g., Metformin">
+            </div>
+            <div class="input-group">
+                <label for="demand-age">Patient Age:</label>
+                <input type="number" id="demand-age" value="55" min="18" max="100">
+            </div>
+            <div class="input-group">
+                <label for="demand-season">Season:</label>
+                <select id="demand-season">
+                    <option value="Spring">Spring</option>
+                    <option value="Summer">Summer</option>
+                    <option value="Fall">Fall</option>
+                    <option value="Winter" selected>Winter</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label for="historical-demand">Historical Demand:</label>
+                <input type="number" id="historical-demand" value="100" min="1" max="1000">
+            </div>
+            <button class="test-button" onclick="testMedicationDemand()">Predict Demand</button>
+            <div id="demand-result" class="result"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>🔬 Symptom Analysis</h3>
+            <div class="input-group">
+                <label for="symptoms-analysis">Symptoms (comma-separated):</label>
+                <textarea id="symptoms-analysis">Increased thirst, Frequent urination, Fatigue, Blurred vision</textarea>
+            </div>
+            <button class="test-button" onclick="testSymptomAnalysis()">Analyze Symptoms</button>
+            <div id="symptom-result" class="result"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:8000';
+
+        async function makeRequest(url, method = 'GET', data = null) {
+            try {
+                const options = {
+                    method,
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                };
+
+                if (data) {
+                    options.body = JSON.stringify(data);
+                }
+
+                const response = await fetch(url, options);
+                const result = await response.json();
+
+                return {
+                    success: response.ok,
+                    data: result,
+                    status: response.status
+                };
+            } catch (error) {
+                return {
+                    success: false,
+                    error: error.message,
+                    status: 0
+                };
+            }
+        }
+
+        async function testHealthCheck() {
+            const resultDiv = document.getElementById('health-result');
+            resultDiv.innerHTML = '<span class="loading">Checking system health...</span>';
+
+            const result = await makeRequest(`${API_BASE_URL}/health`);
+
+            if (result.success) {
+                resultDiv.innerHTML = `<span class="success">✅ System Health Check Successful!</span>\n\n${JSON.stringify(result.data, null, 2)}`;
+            } else {
+                resultDiv.innerHTML = `<span class="error">❌ Health Check Failed</span>\n\nError: ${result.error || result.data.detail || 'Unknown error'}`;
+            }
+        }
+
+        async function testDiseasePrediction() {
+            const resultDiv = document.getElementById('disease-result');
+            resultDiv.innerHTML = '<span class="loading">Predicting diseases...</span>';
+
+            const patientInfo = {
+                age: parseInt(document.getElementById('patient-age').value),
+                gender: document.getElementById('patient-gender').value,
+                symptoms: document.getElementById('patient-symptoms').value.split(',').map(s => s.trim()),
+                medical_history: ['hypertension'],
+                smoking_status: 'Non-smoker',
+                bmi: parseFloat(document.getElementById('patient-bmi').value),
+                season: document.getElementById('patient-season').value
+            };
+
+            const result = await makeRequest(`${API_BASE_URL}/api/predictions/disease-prediction`, 'POST', {
+                patient_info: patientInfo
+            });
+
+            if (result.success) {
+                resultDiv.innerHTML = `<span class="success">✅ Disease Prediction Successful!</span>\n\n${JSON.stringify(result.data, null, 2)}`;
+            } else {
+                resultDiv.innerHTML = `<span class="error">❌ Disease Prediction Failed</span>\n\nError: ${result.error || result.data.detail || 'Unknown error'}`;
+            }
+        }
+
+        async function testDrugInteraction() {
+            const resultDiv = document.getElementById('interaction-result');
+            resultDiv.innerHTML = '<span class="loading">Checking drug interaction...</span>';
+
+            const interactionData = {
+                medication_1: document.getElementById('medication1').value,
+                medication_2: document.getElementById('medication2').value,
+                drug_class_1: null,
+                drug_class_2: null,
+                dosage_form_1: 'Tablet',
+                dosage_form_2: 'Tablet',
+                strength_1: 1.0,
+                strength_2: 1.0,
+                frequency_1: 1,
+                frequency_2: 1
+            };
+
+            const result = await makeRequest(`${API_BASE_URL}/api/interactions/check`, 'POST', interactionData);
+
+            if (result.success) {
+                resultDiv.innerHTML = `<span class="success">✅ Drug Interaction Check Successful!</span>\n\n${JSON.stringify(result.data, null, 2)}`;
+            } else {
+                resultDiv.innerHTML = `<span class="error">❌ Drug Interaction Check Failed</span>\n\nError: ${result.error || result.data.detail || 'Unknown error'}`;
+            }
+        }
+
+        async function testMedicationDemand() {
+            const resultDiv = document.getElementById('demand-result');
+            resultDiv.innerHTML = '<span class="loading">Predicting medication demand...</span>';
+
+            // This endpoint might have database issues, so we'll test with a simple approach
+            const medicationIds = ['MET001', 'ASP001', 'WAR001'];
+
+            const result = await makeRequest(`${API_BASE_URL}/api/inventory/predict-demand?days_ahead=7`, 'POST', medicationIds);
+
+            if (result.success) {
+                resultDiv.innerHTML = `<span class="success">✅ Medication Demand Prediction Successful!</span>\n\n${JSON.stringify(result.data, null, 2)}`;
+            } else {
+                resultDiv.innerHTML = `<span class="error">❌ Medication Demand Prediction Failed</span>\n\nError: ${result.error || result.data.detail || 'Unknown error'}`;
+            }
+        }
+
+        async function testSymptomAnalysis() {
+            const resultDiv = document.getElementById('symptom-result');
+            resultDiv.innerHTML = '<span class="loading">Analyzing symptoms...</span>';
+
+            const symptoms = document.getElementById('symptoms-analysis').value.split(',').map(s => s.trim());
+
+            const result = await makeRequest(`${API_BASE_URL}/api/predictions/symptom-analysis`, 'POST', symptoms);
+
+            if (result.success) {
+                resultDiv.innerHTML = `<span class="success">✅ Symptom Analysis Successful!</span>\n\n${JSON.stringify(result.data, null, 2)}`;
+            } else {
+                resultDiv.innerHTML = `<span class="error">❌ Symptom Analysis Failed</span>\n\nError: ${result.error || result.data.detail || 'Unknown error'}`;
+            }
+        }
+
+        // Auto-run health check on page load
+        window.onload = function() {
+            testHealthCheck();
+        };
+    </script>
+</body>
+</html>

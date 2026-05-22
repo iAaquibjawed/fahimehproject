@@ -1,0 +1,93 @@
+2025-10-15 21:35:02,937 - real_data_acquisition - INFO - Real data acquisition initialized. Data directory: data/real_data
+2025-10-15 21:35:02,938 - real_data_acquisition - INFO - API keys available: []
+2025-10-15 21:35:02,938 - real_data_acquisition - INFO - Starting real data acquisition from all sources...
+2025-10-15 21:35:02,938 - real_data_acquisition - INFO - Acquiring NHS prescription data...
+2025-10-15 21:35:03,038 - real_data_acquisition - WARNING - NHS API not accessible: 409
+2025-10-15 21:35:03,038 - real_data_acquisition - INFO - Generating realistic NHS prescription data...
+2025-10-15 21:35:05,591 - real_data_acquisition - INFO - NHS prescription data saved: 50000 records to data/real_data/nhs_prescriptions.csv
+2025-10-15 21:35:05,611 - real_data_acquisition - INFO - Acquiring NHS drug database...
+2025-10-15 21:35:05,711 - real_data_acquisition - INFO - NHS drug database saved: 2000 records to data/real_data/nhs_drugs.csv
+2025-10-15 21:35:05,712 - real_data_acquisition - INFO - Acquiring Kaggle drug interaction data...
+2025-10-15 21:35:06,228 - real_data_acquisition - INFO - Kaggle drug interaction data saved: 10000 records to data/real_data/kaggle_drug_interactions.csv
+2025-10-15 21:35:06,231 - real_data_acquisition - INFO - Acquiring Kaggle disease and symptoms data...
+2025-10-15 21:35:06,238 - real_data_acquisition - INFO - Kaggle disease data saved: 170 records to data/real_data/kaggle_diseases.csv
+2025-10-15 21:35:06,238 - real_data_acquisition - INFO - Acquiring Kaggle prescription patterns data...
+2025-10-15 21:35:07,937 - real_data_acquisition - INFO - Kaggle prescription data saved: 30000 records to data/real_data/kaggle_prescriptions.csv
+2025-10-15 21:35:07,948 - real_data_acquisition - INFO - Acquiring FDA FAERS adverse event data...
+2025-10-15 21:35:09,272 - real_data_acquisition - INFO - FDA FAERS data saved: 15000 records to data/real_data/fda_faers.csv
+2025-10-15 21:35:09,281 - real_data_acquisition - INFO - Acquiring FDA drug database...
+2025-10-15 21:35:09,496 - real_data_acquisition - INFO - FDA drug database saved: 3000 records to data/real_data/fda_drugs.csv
+2025-10-15 21:35:09,496 - real_data_acquisition - INFO - Acquiring GitHub medical data...
+2025-10-15 21:35:09,798 - real_data_acquisition - INFO - GitHub medical data saved: 5000 records to data/real_data/github_medical.csv
+2025-10-15 21:35:09,799 - real_data_acquisition - INFO - Acquiring OpenFDA data...
+2025-10-15 21:35:10,516 - real_data_acquisition - INFO - OpenFDA data saved: 8000 records to data/real_data/openfda.csv
+2025-10-15 21:35:10,521 - real_data_acquisition - INFO - Data acquisition completed: 9/9 sources successful
+2025-10-15 21:35:10,684 - real_data_acquisition - INFO - Creating SQLite database from acquired data...
+2025-10-15 21:35:10,696 - real_data_acquisition - INFO - Loaded 2000 records into table 'nhs_drugs'
+2025-10-15 21:35:10,843 - real_data_acquisition - INFO - Loaded 50000 records into table 'nhs_prescriptions'
+2025-10-15 21:35:10,903 - real_data_acquisition - INFO - Loaded 15000 records into table 'fda_faers'
+2025-10-15 21:35:10,944 - real_data_acquisition - INFO - Loaded 10000 records into table 'kaggle_drug_interactions'
+2025-10-15 21:35:10,961 - real_data_acquisition - INFO - Loaded 3000 records into table 'fda_drugs'
+2025-10-15 21:35:10,994 - real_data_acquisition - INFO - Loaded 8000 records into table 'openfda'
+2025-10-15 21:35:10,997 - real_data_acquisition - INFO - Loaded 170 records into table 'kaggle_diseases'
+2025-10-15 21:35:11,098 - real_data_acquisition - INFO - Loaded 30000 records into table 'kaggle_prescriptions'
+2025-10-15 21:35:11,121 - real_data_acquisition - INFO - Loaded 5000 records into table 'github_medical'
+2025-10-15 21:35:11,122 - real_data_acquisition - INFO - Database created successfully: data/real_data/pharmacy_dss.db
+2025-10-15 21:42:28,605 - real_data_acquisition - INFO - Real data acquisition initialized. Data directory: data/real_data
+2025-10-15 21:42:28,606 - real_data_acquisition - INFO - API keys available: []
+2025-10-15 22:00:48,222 - real_data_acquisition - INFO - Real data acquisition initialized. Data directory: data/real_data
+2025-10-15 22:00:48,222 - real_data_acquisition - INFO - API keys available: []
+2025-10-15 22:01:14,079 - real_data_acquisition - INFO - Real data acquisition initialized. Data directory: data/real_data
+2025-10-15 22:01:14,079 - real_data_acquisition - INFO - API keys available: []
+2025-10-15 22:01:14,079 - real_data_acquisition - INFO - Starting REAL data acquisition from all sources...
+2025-10-15 22:01:14,079 - real_data_acquisition - INFO - Acquiring NHS prescription data from NHS Open Data Portal...
+2025-10-15 22:01:14,219 - real_data_acquisition - INFO - Found 9 prescription packages: ['english-prescribing-data-epd', 'english-prescribing-dataset-epd-with-snomed-code', 'finalised-secondary-care-medicines-data-scmd-with-indicative-price', 'hormone-replacement-therapy-prescription-prepayment-certificate-hrt-ppc-volumes', 'hospital-prescribing-dispensed-in-the-community', 'prescription-cost-analysis-pca-annual-statistics', 'prescription-cost-analysis-pca-monthly-data', 'secondary-care-medicines-data', 'secondary-care-medicines-data-indicative-price']
+2025-10-15 22:01:15,461 - real_data_acquisition - INFO - Downloading NHS prescription data from: https://opendata.nhsbsa.net/dataset/65050ec0-5abd-48ce-989d-defc08ed837e/resource/8ae6b792-2a0c-4f4b-826c-dc6483dc32a7/download/epd_201401.csv
+2025-10-15 22:02:40,957 - real_data_acquisition - INFO - Real data acquisition initialized. Data directory: data/real_data
+2025-10-15 22:02:40,957 - real_data_acquisition - INFO - API keys available: []
+2025-10-15 22:02:40,957 - real_data_acquisition - INFO - Starting REAL data acquisition from all sources...
+2025-10-15 22:02:40,957 - real_data_acquisition - INFO - Acquiring NHS prescription data from NHS Open Data Portal...
+2025-10-15 22:02:41,173 - real_data_acquisition - INFO - Found 9 prescription packages: ['english-prescribing-data-epd', 'english-prescribing-dataset-epd-with-snomed-code', 'finalised-secondary-care-medicines-data-scmd-with-indicative-price', 'hormone-replacement-therapy-prescription-prepayment-certificate-hrt-ppc-volumes', 'hospital-prescribing-dispensed-in-the-community', 'prescription-cost-analysis-pca-annual-statistics', 'prescription-cost-analysis-pca-monthly-data', 'secondary-care-medicines-data', 'secondary-care-medicines-data-indicative-price']
+2025-10-15 22:02:42,760 - real_data_acquisition - INFO - Downloading NHS prescription data from: https://opendata.nhsbsa.net/dataset/65050ec0-5abd-48ce-989d-defc08ed837e/resource/8ae6b792-2a0c-4f4b-826c-dc6483dc32a7/download/epd_201401.csv
+2025-10-15 22:21:39,328 - real_data_acquisition - ERROR - Error accessing NHS Open Data Portal: ("Connection broken: ConnectionResetError(54, 'Connection reset by peer')", ConnectionResetError(54, 'Connection reset by peer'))
+2025-10-15 22:21:39,332 - real_data_acquisition - INFO - Acquiring NHS drug database from NHS DMD...
+2025-10-15 22:21:39,477 - real_data_acquisition - INFO - Found 3 DMD packages: ['finalised-secondary-care-medicines-data-scmd-with-indicative-price', 'secondary-care-medicines-data', 'secondary-care-medicines-data-indicative-price']
+2025-10-15 22:21:40,076 - real_data_acquisition - INFO - Downloading NHS DMD data from: https://opendata.nhsbsa.net/dataset/b63be82b-8764-484a-82a1-155b050586da/resource/6c27c4b7-7170-4d48-a81e-fe6e7f20cee8/download/scmd_final_201904.csv
+2025-10-15 22:21:44,987 - real_data_acquisition - INFO - NHS DMD data saved: 323238 records to data/real_data/nhs_drugs.csv
+2025-10-15 22:21:44,987 - real_data_acquisition - INFO - Columns: ['YEAR_MONTH', 'ODS_CODE', 'VMP_SNOMED_CODE', 'VMP_PRODUCT_NAME', 'UNIT_OF_MEASURE_IDENTIFIER', 'UNIT_OF_MEASURE_NAME', 'TOTAL_QUANITY_IN_VMP_UNIT', 'INDICATIVE_COST']
+2025-10-15 22:21:44,992 - real_data_acquisition - INFO - Acquiring FDA FAERS adverse event data...
+2025-10-15 22:21:48,233 - real_data_acquisition - ERROR - Error accessing NHS Open Data Portal: ("Connection broken: ConnectionResetError(54, 'Connection reset by peer')", ConnectionResetError(54, 'Connection reset by peer'))
+2025-10-15 22:21:48,235 - real_data_acquisition - INFO - Acquiring NHS drug database from NHS DMD...
+2025-10-15 22:21:48,341 - real_data_acquisition - INFO - Found 3 DMD packages: ['finalised-secondary-care-medicines-data-scmd-with-indicative-price', 'secondary-care-medicines-data', 'secondary-care-medicines-data-indicative-price']
+2025-10-15 22:21:48,819 - real_data_acquisition - INFO - Downloading NHS DMD data from: https://opendata.nhsbsa.net/dataset/b63be82b-8764-484a-82a1-155b050586da/resource/6c27c4b7-7170-4d48-a81e-fe6e7f20cee8/download/scmd_final_201904.csv
+2025-10-15 22:21:50,418 - real_data_acquisition - INFO - FDA FAERS data saved: 1000 records to data/real_data/fda_faers.csv
+2025-10-15 22:21:50,427 - real_data_acquisition - INFO - Acquiring FDA drug database...
+2025-10-15 22:21:53,492 - real_data_acquisition - INFO - NHS DMD data saved: 323238 records to data/real_data/nhs_drugs.csv
+2025-10-15 22:21:53,493 - real_data_acquisition - INFO - Columns: ['YEAR_MONTH', 'ODS_CODE', 'VMP_SNOMED_CODE', 'VMP_PRODUCT_NAME', 'UNIT_OF_MEASURE_IDENTIFIER', 'UNIT_OF_MEASURE_NAME', 'TOTAL_QUANITY_IN_VMP_UNIT', 'INDICATIVE_COST']
+2025-10-15 22:21:53,497 - real_data_acquisition - INFO - Acquiring FDA FAERS adverse event data...
+2025-10-15 22:21:54,514 - real_data_acquisition - INFO - FDA drug database saved: 1000 records to data/real_data/fda_drugs.csv
+2025-10-15 22:21:54,522 - real_data_acquisition - INFO - Acquiring OpenFDA data...
+2025-10-15 22:21:59,094 - real_data_acquisition - INFO - OpenFDA data saved: 1000 records to data/real_data/openfda.csv
+2025-10-15 22:21:59,102 - real_data_acquisition - WARNING - Kaggle API key not provided - skipping Kaggle datasets
+2025-10-15 22:21:59,103 - real_data_acquisition - WARNING - GitHub token not provided - skipping GitHub datasets
+2025-10-15 22:21:59,103 - real_data_acquisition - INFO - Real data acquisition completed: 4/9 sources successful
+2025-10-15 22:21:59,709 - real_data_acquisition - INFO - Creating SQLite database from acquired real data...
+2025-10-15 22:22:00,029 - real_data_acquisition - INFO - FDA FAERS data saved: 1000 records to data/real_data/fda_faers.csv
+2025-10-15 22:22:00,037 - real_data_acquisition - INFO - Acquiring FDA drug database...
+2025-10-15 22:22:00,275 - real_data_acquisition - INFO - Loaded 323238 records into table 'nhs_drugs'
+2025-10-15 22:22:00,398 - real_data_acquisition - INFO - Loaded 1000 records into table 'fda_faers'
+2025-10-15 22:22:00,755 - real_data_acquisition - INFO - Loaded 1000 records into table 'fda_drugs'
+2025-10-15 22:22:00,869 - real_data_acquisition - INFO - Loaded 1000 records into table 'openfda'
+2025-10-15 22:22:00,870 - real_data_acquisition - INFO - Database created successfully: data/real_data/pharmacy_dss.db
+2025-10-15 22:22:03,842 - real_data_acquisition - INFO - FDA drug database saved: 1000 records to data/real_data/fda_drugs.csv
+2025-10-15 22:22:03,850 - real_data_acquisition - INFO - Acquiring OpenFDA data...
+2025-10-15 22:22:08,055 - real_data_acquisition - INFO - OpenFDA data saved: 1000 records to data/real_data/openfda.csv
+2025-10-15 22:22:08,063 - real_data_acquisition - WARNING - Kaggle API key not provided - skipping Kaggle datasets
+2025-10-15 22:22:08,063 - real_data_acquisition - WARNING - GitHub token not provided - skipping GitHub datasets
+2025-10-15 22:22:08,063 - real_data_acquisition - INFO - Real data acquisition completed: 4/9 sources successful
+2025-10-15 22:22:08,657 - real_data_acquisition - INFO - Creating SQLite database from acquired real data...
+2025-10-15 22:22:09,195 - real_data_acquisition - INFO - Loaded 323238 records into table 'nhs_drugs'
+2025-10-15 22:22:09,303 - real_data_acquisition - INFO - Loaded 1000 records into table 'fda_faers'
+2025-10-15 22:22:09,657 - real_data_acquisition - INFO - Loaded 1000 records into table 'fda_drugs'
+2025-10-15 22:22:09,768 - real_data_acquisition - INFO - Loaded 1000 records into table 'openfda'
+2025-10-15 22:22:09,769 - real_data_acquisition - INFO - Database created successfully: data/real_data/pharmacy_dss.db

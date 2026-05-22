@@ -1,0 +1,113 @@
+======================================================================
+MEDICAL ML MODELS - TRAINING REPORT
+======================================================================
+
+Generated: 2025-10-16 09:01:41
+
+
+======================================================================
+DRUG INTERACTION CLASSIFIER
+======================================================================
+
+PERFORMANCE METRICS:
+  Accuracy:  0.9303 (93.03%)
+  Precision: 0.8777
+  Recall:    0.9161
+  F1-Score:  0.8965
+  CV Mean:   0.9189
+  CV Std:    0.0023
+
+HYPERPARAMETERS:
+  max_depth: None
+  max_features: sqrt
+  min_samples_leaf: 1
+  min_samples_split: 2
+  n_estimators: 300
+
+TOP 5 FEATURE IMPORTANCES:
+  num_drugs: 0.4465
+  drug_name_encoded: 0.2133
+  reaction_encoded: 0.2094
+  patient_age: 0.0962
+  patient_sex_encoded: 0.0197
+
+CLASSIFICATION REPORT:
+              precision    recall  f1-score   support
+
+           0       0.96      0.94      0.95     13501
+           1       0.88      0.92      0.90      6637
+
+    accuracy                           0.93     20138
+   macro avg       0.92      0.93      0.92     20138
+weighted avg       0.93      0.93      0.93     20138
+
+
+======================================================================
+DISEASE PREDICTION CLASSIFIER
+======================================================================
+
+PERFORMANCE METRICS:
+  Accuracy:  0.6584 (65.84%)
+  Precision: 0.6328
+  Recall:    0.6584
+  F1-Score:  0.6398
+  CV Mean:   0.6246
+  CV Std:    0.0049
+
+HYPERPARAMETERS:
+  max_depth: 20
+  max_features: sqrt
+  min_samples_leaf: 1
+  min_samples_split: 5
+  n_estimators: 200
+
+TOP 5 FEATURE IMPORTANCES:
+  drug_name_encoded: 0.5516
+  patient_age: 0.2011
+  is_serious: 0.1690
+  patient_sex_encoded: 0.0472
+  year: 0.0311
+
+CLASSIFICATION REPORT:
+                          precision    recall  f1-score   support
+
+                   DEATH       0.73      0.90      0.81       607
+               DIARRHOEA       0.48      0.32      0.38       182
+   DRUG HYPERSENSITIVITY       0.63      0.58      0.60       231
+        DRUG INEFFECTIVE       0.70      0.81      0.75       916
+                DYSPNOEA       0.49      0.48      0.48       217
+                 FATIGUE       0.37      0.30      0.33       173
+                HEADACHE       0.42      0.33      0.37       179
+                 MALAISE       0.35      0.21      0.26       199
+                    RASH       0.42      0.30      0.35       183
+TYPE 2 DIABETES MELLITUS       0.98      0.97      0.98       351
+
+                accuracy                           0.66      3238
+               macro avg       0.55      0.52      0.53      3238
+            weighted avg       0.63      0.66      0.64      3238
+
+
+======================================================================
+MEDICATION DEMAND REGRESSOR
+======================================================================
+
+PERFORMANCE METRICS:
+  R² Score:  -142.4608
+  MAE:       10.47
+  RMSE:      12.21
+  CV Mean:   -0.2362
+  CV Std:    0.8975
+
+HYPERPARAMETERS:
+  max_depth: 20
+  max_features: sqrt
+  min_samples_leaf: 2
+  min_samples_split: 2
+  n_estimators: 100
+
+TOP 5 FEATURE IMPORTANCES:
+  serious_count: 0.3680
+  month: 0.1803
+  drug_encoded: 0.1727
+  demand_lag1: 0.1019
+  demand_lag2: 0.0924

@@ -1,0 +1,51 @@
+{
+  "training_date": "2025-10-15T20:38:17.446904",
+  "datasets_used": [
+    "drug_interactions",
+    "prescription_data",
+    "disease_symptoms"
+  ],
+  "models_trained": [
+    "drug_interaction",
+    "medication_demand",
+    "disease_prediction"
+  ],
+  "model_performance": {
+    "drug_interaction": {
+      "accuracy": 0.7631578947368421,
+      "mae": null,
+      "r2": null,
+      "best_params": {
+        "n_estimators": 200,
+        "min_samples_split": 10,
+        "min_samples_leaf": 2,
+        "max_features": "sqrt",
+        "max_depth": 15
+      }
+    },
+    "medication_demand": {
+      "accuracy": null,
+      "mae": 26.09678510930331,
+      "r2": 0.3959173073550726,
+      "best_params": {
+        "n_estimators": 200,
+        "min_samples_split": 2,
+        "min_samples_leaf": 1,
+        "max_features": null,
+        "max_depth": 10
+      }
+    },
+    "disease_prediction": {
+      "accuracy": 0.995,
+      "mae": null,
+      "r2": null,
+      "best_params": {
+        "n_estimators": 50,
+        "min_samples_split": 10,
+        "min_samples_leaf": 4,
+        "max_features": "log2",
+        "max_depth": 10
+      }
+    }
+  }
+}

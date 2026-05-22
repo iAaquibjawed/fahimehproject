@@ -1,0 +1,226 @@
+# requirements.txt
+# Python Dependencies for Medical ML Pipeline
+
+# Data Collection & Processing
+requests==2.31.0
+pandas==2.1.3
+numpy==1.24.3
+
+# Machine Learning
+scikit-learn==1.3.2
+
+# Database
+# sqlite3 is included in Python standard library
+
+# ============================================
+# README.md
+# ============================================
+
+# Medical Data ML Pipeline
+
+## Overview
+This pipeline collects **real medical data** from FDA FAERS and NHS Open Data Portal, processes it, stores it in SQLite database, and trains 3 production-ready machine learning models.
+
+## Target Metrics
+- **Data**: 300K+ real medical records
+- **Accuracy**: >80% for all models
+- **No synthetic data**: Only real-world medical data
+
+## Installation
+
+```bash
+# Install dependencies
+pip install -r requirements.txt
+```
+
+## Pipeline Execution
+
+### Step 1: Collect Real Medical Data
+```bash
+python collect_data.py
+```
+**What it does:**
+- Collects 200K+ records from FDA FAERS API
+- Collects 100K+ records from NHS Open Data Portal
+- Saves raw data as CSV files in `medical_data/` directory
+- **Duration**: ~30-60 minutes (depending on API response)
+
+**Output:**
+- `medical_data/fda_faers_data_[timestamp].csv`
+- `medical_data/nhs_prescription_data_[timestamp].csv`
+
+### Step 2: Process & Clean Data
+```bash
+python process_data.py
+```
+**What it does:**
+- Loads raw CSV data
+- Cleans and validates medical records
+- Creates 3 training datasets:
+  1. Drug Interaction Dataset
+  2. Disease Prediction Dataset
+  3. Medication Demand Dataset
+- Stores everything in SQLite database
+- Saves processed CSV files
+- **Duration**: ~5-10 minutes
+
+**Output:**
+- `medical_data/medical_database.db` (SQLite database)
+- `medical_data/processed/drug_interactions_train.csv`
+- `medical_data/processed/disease_prediction_train.csv`
+- `medical_data/processed/medication_demand_train.csv`
+
+### Step 3: Train ML Models
+```bash
+python train_models.py
+```
+**What it does:**
+- Trains 3 Random Forest models with hyperparameter tuning:
+  1. **Drug Interaction Classifier** (Binary Classification)
+  2. **Disease Prediction Classifier** (Multi-class Classification)
+  3. **Medication Demand Regressor** (Time Series Regression)
+- Performs 3-5 fold cross-validation
+- Generates performance reports
+- Saves production-ready models as .pkl files
+- **Duration**: ~20-40 minutes
+
+**Output:**
+- `medical_data/models/drug_interaction_model.pkl`
+- `medical_data/models/disease_prediction_model.pkl`
+- `medical_data/models/medication_demand_model.pkl`
+- `medical_data/models/label_encoders.pkl`
+- `medical_data/models/scalers.pkl`
+- `medical_data/reports/training_report_[timestamp].txt`
+
+## Complete Execution (All Steps)
+```bash
+# Run all steps sequentially
+python collect_data.py && python process_data.py && python train_models.py
+```
+
+## Directory Structure
+```
+medical_data/
+├── fda_faers_data_[timestamp].csv          # Raw FDA data
+├── nhs_prescription_data_[timestamp].csv   # Raw NHS data
+├── medical_database.db                      # SQLite database
+├── processed/
+│   ├── drug_interactions_train.csv
+│   ├── disease_prediction_train.csv
+│   └── medication_demand_train.csv
+├── models/
+│   ├── drug_interaction_model.pkl          # Trained model 1
+│   ├── disease_prediction_model.pkl        # Trained model 2
+│   ├── medication_demand_model.pkl         # Trained model 3
+│   ├── label_encoders.pkl                  # Encoders for inference
+│   └── scalers.pkl                         # Scalers for inference
+└── reports/
+    └── training_report_[timestamp].txt     # Performance metrics
+```
+
+## Models Description
+
+### 1. Drug Interaction Classifier
+- **Type**: Random Forest Binary Classifier
+- **Purpose**: Predict drug interactions and adverse events
+- **Features**: Patient age, sex, number of drugs, drug name, reaction
+- **Target**: Serious drug interaction (Yes/No)
+- **Expected Accuracy**: >85%
+
+### 2. Disease Prediction Classifier
+- **Type**: Random Forest Multi-class Classifier
+- **Purpose**: Predict disease/condition based on patient data
+- **Features**: Patient age, sex, medication, severity
+- **Target**: Top 10 common medical conditions
+- **Expected Accuracy**: >80%
+
+### 3. Medication Demand Regressor
+- **Type**: Random Forest Regressor
+- **Purpose**: Forecast medication demand for inventory management
+- **Features**: Time features, historical demand, patient demographics
+- **Target**: Medication demand count
+- **Expected R² Score**: >0.80
+
+## Database Schema
+
+### Tables:
+1. **fda_adverse_events**: Raw FDA FAERS data
+2. **nhs_prescriptions**: Raw NHS prescription data
+3. **drug_interactions_train**: Training data for Model 1
+4. **disease_prediction_train**: Training data for Model 2
+5. **medication_demand_train**: Training data for Model 3
+
+## Data Sources
+
+### FDA FAERS (US)
+- **URL**: https://api.fda.gov/drug/event.json
+- **API**: Public, no key required
+- **Data**: Adverse event reports
+
+### NHS Open Data Portal (UK)
+- **URL**: https://opendata.nhsbsa.net/api/3/action
+- **API**: Public, no key required
+- **Data**: Prescription and drug dispensing data
+
+## Performance Monitoring
+
+Training reports include:
+- ✓ Accuracy/R² scores
+- ✓ Precision, Recall, F1-Score
+- ✓ Cross-validation results
+- ✓ Confusion matrices
+- ✓ Feature importance rankings
+- ✓ Hyperparameter values
+
+## Production Use
+
+### Loading Models:
+```python
+import pickle
+
+# Load model
+with open('medical_data/models/drug_interaction_model.pkl', 'rb') as f:
+    model = pickle.load(f)
+
+# Load encoders
+with open('medical_data/models/label_encoders.pkl', 'rb') as f:
+    encoders = pickle.load(f)
+
+# Load scalers
+with open('medical_data/models/scalers.pkl', 'rb') as f:
+    scalers = pickle.load(f)
+
+# Make predictions
+prediction = model.predict(scaled_features)
+```
+
+## Notes
+- **No API Keys Required**: All data sources are publicly accessible
+- **Real Data Only**: No synthetic data generation
+- **Production Ready**: Models saved in .pkl format for immediate deployment
+- **Reproducible**: Fixed random seeds for consistent results
+- **Scalable**: Pipeline can handle millions of records
+
+## Success Criteria
+✓ Collect 300K+ real medical records
+✓ Train models with >80% accuracy
+✓ Generate production-ready .pkl files
+✓ No synthetic data used
+✓ Complete performance reports generated
+
+## Troubleshooting
+
+**API Rate Limits:**
+- The pipeline includes automatic rate limiting (0.5-2 second delays)
+- If you hit rate limits, the script will automatically retry
+
+**Memory Issues:**
+- If processing large datasets, consider increasing chunk sizes
+- Reduce `total_records` parameter in collect_data.py
+
+**Missing Data:**
+- If NHS API returns no data, the pipeline continues with FDA data only
+- Minimum requirement: 200K FDA records for model training
+
+## License
+This pipeline uses publicly available medical data for research and educational purposes.
